@@ -40,14 +40,21 @@ class Counts:
         return cls(last_batch, dict(totals), buckets)
 
     def advance(self, batch_id, incoming, expired):
+        updated, _ = self.advance_with_arrivals(batch_id, incoming, expired)
+        return updated
+
+    def advance_with_arrivals(self, batch_id, incoming, expired):
+        """Count new baskets and candidate matches in the same Spark action."""
         # The replay assigns increasing IDs. Previously processed IDs are retries.
         if batch_id <= self.last_batch:
-            return self
+            return self, 0
         buckets = self.buckets.copy()
         totals = Counter(self.totals)
         for old_batch in expired:
             totals.subtract(buckets.pop(old_batch, {}))
-        new = count_matches(incoming.withColumn("batch_id", F.lit(batch_id)), totals)
+        # The empty itemset matches every basket. Remove it before storing pattern state.
+        new = count_matches(incoming.withColumn("batch_id", F.lit(batch_id)), [(), *totals])
         buckets[batch_id] = new.get(batch_id, {})
+        admitted = buckets[batch_id].pop((), 0)
         totals.update(buckets[batch_id])
-        return Counts(batch_id, dict(totals), buckets)
+        return Counts(batch_id, dict(totals), buckets), admitted
