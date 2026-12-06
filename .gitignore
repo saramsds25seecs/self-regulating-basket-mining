@@ -1,3 +1,7 @@
 /prepared/
 /replay/
+/evaluation/daily*.jsonl
+/evaluation/daily.json
+/evaluation/daily_bakery.json
+/evaluation/daily_square.json
 __pycache__/
