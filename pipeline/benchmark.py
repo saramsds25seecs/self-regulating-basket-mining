@@ -37,7 +37,8 @@ def sequence(spark, source, split):
     return [rows[i:i + BATCH_SIZE] for i in range(0, total, BATCH_SIZE)]
 
 
-def benchmark(spark, source, split, batches, policies):
+def benchmark(spark, source, split, batches, policies, capacities=None, sizing=None):
+    capacities = capacities or {"certified_fixed": CAPACITY}
     records = []
     reference = {}
     for policy in policies:
@@ -55,16 +56,23 @@ def benchmark(spark, source, split, batches, policies):
 
             tracking = mining = rebuild = 0.0
             fits = 0
-            if policy == "certified_fixed":
+            resize = None
+            if policy in capacities or (policy == "certified_adaptive" and sizing is not None):
+                adaptive = policy == "certified_adaptive"
+                previous = state.capacity if state is not None else None
                 incoming = local_rows(spark, [(batch_id, row.items) for row in batches[batch_id]], FIELDS)
                 outcome = process(batch_id, incoming, [window_start - 1], snapshot, K,
-                                  CAPACITY, state, PARTITIONS)
+                                  capacities.get(policy, CAPACITY), state, PARTITIONS,
+                                  sizing.choose if adaptive else None)
+                if adaptive:
+                    sizing.observe(previous, outcome)
                 state, decision = outcome.state, outcome.decision
                 published = state.published
                 tracking = outcome.tracking_seconds
                 mining = outcome.mining_seconds
                 rebuild = outcome.rebuild_seconds
                 fits = outcome.fits
+                resize = outcome.resize
             elif policy == "every_batch" or step % PERIOD == 0:
                 search_start = perf_counter()
                 active = snapshot().cache()
@@ -92,6 +100,8 @@ def benchmark(spark, source, split, batches, policies):
                                 mining_seconds=mining, fits=fits,
                                 capacity=state.capacity if state else None,
                                 outsider_bound=state.outsider_bound if state else None))
+            if resize is not None:
+                records[-1]["resize"] = resize
         print(f"{source} {split} {policy}: {sum(row['exact'] for row in records[-UPDATES-1:])}"
               f"/{UPDATES + 1} exact batches", flush=True)
     return records
