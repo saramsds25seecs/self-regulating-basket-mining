@@ -30,8 +30,8 @@ def deliver(spark, source, window, steps, tail):
     return dates, batches
 
 
-def replay(batches, window, k, policy, capacity, reference, sizing=None):
-    state = LocalWindow()
+def replay(batches, window, k, policy, capacity, reference, sizing=None, *, certificate=None):
+    state = LocalWindow(certificate or "receipts")
     active, records = {}, []
     for step, (end, incoming, transfer) in enumerate(batches):
         start = perf_counter()
@@ -58,6 +58,8 @@ def replay(batches, window, k, policy, capacity, reference, sizing=None):
                             tracking_seconds=tracking, rebuild_seconds=rebuild, mining_seconds=mining,
                             delivery_seconds=transfer, local_seconds=elapsed, seconds=elapsed+transfer,
                             capacity=state.capacity, resize=resize))
+        if certificate and policy != "every_batch":
+            records[-1]["certificate_seconds"] = out.certificate_seconds
     return records
 
 
