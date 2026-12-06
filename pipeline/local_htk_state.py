@@ -1,0 +1,74 @@
+"""Maintain HTK supports on the driver from Spark-prepared receipt buckets."""
+
+from itertools import chain
+from time import perf_counter
+
+from htk_search import rank_baskets
+from refresh import BatchResult, tracked_top
+
+
+def item_masks(baskets):
+    masks = {}
+    for slot, basket in enumerate(baskets):
+        bit = 1 << slot
+        for item in basket:
+            masks[item] = masks.get(item, 0) | bit
+    return masks
+
+
+def matches(pattern, masks):
+    bits = masks.get(pattern[0], 0)
+    for item in pattern[1:]:
+        if not bits:
+            break
+        bits &= masks.get(item, 0)
+    return bits.bit_count()
+
+
+class LocalWindow:
+    def __init__(self):
+        self.buckets = {}
+        self.last_batch = None
+        self.totals = {}
+        self.admitted = 0
+        self.outsider_bound = 0
+        self.capacity = None
+        self.published = {}
+
+    def update(self, batch_id, incoming, expired, k, capacity, sizing=None):
+        """Incoming maps chronological bucket IDs to complete Spark-cleaned baskets."""
+        if self.last_batch is not None and batch_id <= self.last_batch:
+            return BatchResult(self, "retry")
+        start = perf_counter()
+        if any(i in self.buckets or i > batch_id for i in incoming):
+            raise ValueError("Expected fresh bucket IDs")
+        departed = [self.buckets[i] for i in set(expired) if i in self.buckets]
+        admitted = sum(map(len, incoming.values()))
+        totals = {}
+        if self.last_batch is not None:
+            plus = item_masks(chain.from_iterable(incoming.values()))
+            minus = item_masks(chain.from_iterable(departed))
+            totals = {p: n + matches(p, plus) - matches(p, minus) for p, n in self.totals.items()}
+        active = self.buckets.copy()
+        for i in expired:
+            active.pop(i, None)
+        active.update(incoming)
+        a = self.admitted + admitted
+        published, theta = tracked_top(totals, k)
+        tracking = perf_counter() - start
+        if theta is not None and self.outsider_bound + a < theta:
+            self.totals, self.published, self.admitted = totals, published, a
+            outcome = BatchResult(self, "skip", tracking)
+        else:
+            start = perf_counter()
+            resize = sizing.choose(self.capacity) if sizing else None
+            size = resize["new_capacity"] if resize else capacity
+            ranking = rank_baskets(list(chain.from_iterable(active.values())), k, size)
+            mining = perf_counter() - start
+            start = perf_counter()
+            self.totals, self.published = ranking.tracked, ranking.published
+            self.outsider_bound, self.capacity, self.admitted = ranking.outsider_bound, size, 0
+            outcome = BatchResult(self, "refresh", tracking, mining, perf_counter()-start,
+                                  ranking.fits, resize)
+        self.buckets, self.last_batch = active, batch_id
+        return outcome
