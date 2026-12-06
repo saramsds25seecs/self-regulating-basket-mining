@@ -26,10 +26,11 @@ def matches(pattern, masks):
 
 
 class LocalWindow:
-    def __init__(self, certificate="receipts"):
+    def __init__(self, certificate="receipts", mode="TS"):
         if certificate not in ("receipts", "singletons"):
             raise ValueError("Unknown outsider certificate")
         self.certificate = certificate
+        self.mode = mode
         self.singleton_counts = {}
         self.singleton_max = 0
         self.buckets = {}
@@ -66,7 +67,8 @@ class LocalWindow:
             changed = {item: self.singleton_counts.get(item, 0) + mask.bit_count()
                        for item, mask in plus.items()}
             growth = max(self.singleton_max, max(changed.values(), default=0))
-        skip = theta is not None and self.outsider_bound + growth < theta
+        margin = theta - self.outsider_bound - growth if theta is not None else None
+        skip = margin is not None and margin > 0
         if skip and self.certificate == "singletons":
             self.singleton_counts.update(changed)
             self.singleton_max = growth
@@ -79,7 +81,7 @@ class LocalWindow:
             start = perf_counter()
             resize = sizing.choose(self.capacity) if sizing else None
             size = resize["new_capacity"] if resize else capacity
-            ranking = rank_baskets(list(chain.from_iterable(active.values())), k, size)
+            ranking = rank_baskets(list(chain.from_iterable(active.values())), k, size, self.mode)
             mining = perf_counter() - start
             start = perf_counter()
             self.totals, self.published = ranking.tracked, ranking.published
@@ -90,4 +92,5 @@ class LocalWindow:
                                   ranking.fits, resize)
         self.buckets, self.last_batch = active, batch_id
         outcome.certificate_seconds = certificate_seconds
+        outcome.margin = margin
         return outcome

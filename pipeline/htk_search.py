@@ -10,14 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from miners.htk import htk_miner
 
 
-def rank_baskets(baskets, k, capacity):
+def rank_baskets(baskets, k, capacity, mode="TS"):
     """Include all kth ties and retain at most capacity patterns for tracking."""
     if not 1 <= k <= capacity:
         raise ValueError("Expected 1 <= k <= capacity")
     if not baskets:
         return Ranking({}, {}, 0, 0)
     # The first excluded rank gives an exact bound, even when it ties rank L.
-    patterns, _ = htk_miner(baskets, capacity + 1, mode="TS", positive_only=True)
+    patterns, _ = htk_miner(baskets, capacity + 1, mode=mode, positive_only=True)
     ranked = sorted(patterns.items(), key=lambda item: (-item[1], item[0]))
     tracked = dict(ranked[:capacity])
     cutoff = ranked[k - 1][1] if len(ranked) >= k else 1

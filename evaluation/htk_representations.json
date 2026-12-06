@@ -1,0 +1,2171 @@
+{
+  "scores": {
+    "TS": 3.2755920994095504,
+    "BSN": 1.4021910019218922,
+    "DTS": 9.172687600366771,
+    "DBSN": 1.9541972996667027
+  },
+  "selected": "BSN",
+  "rows": [
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.05235740030184388,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.05342750018462539,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.04793279990553856,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.03469579992815852,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.04724789969623089,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.07305100001394749,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.052561099641025066,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.05198749992996454,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.049127399921417236,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.05198840005323291,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.05984100000932813,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.06344820000231266,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.04918650025501847,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.05553400004282594,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.06672160001471639,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.04298890009522438,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.05241049965843558,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.12066890019923449,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.042081200052052736,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.05024620005860925,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.042436300311237574,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.06579190026968718,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.03945979988202453,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.06552520021796227,
+      "exact": true,
+      "ties": 1
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 1.312599000055343,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.41658900026232004,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 4.0368427997455,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.5569660998880863,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.6661075004376471,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 1.3182334997691214,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.3206000002101064,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 3.2732846001163125,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.42710170010104775,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 1.3201728002168238,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.5562406000681221,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 3.165090899914503,
+      "exact": true,
+      "ties": 43
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.6406971998512745,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 1.090136700309813,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.4352204999886453,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 5.426910399924964,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.5569917000830173,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 1.2933939998038113,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.7407347001135349,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 4.073521499987692,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 1.3792341002263129,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 3.738793999888003,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.5923909000121057,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "online_retail",
+      "dates": {
+        "first_date": "2009-12-01",
+        "last_date": "2010-03-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.33767309971153736,
+      "exact": true,
+      "ties": 66
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.022310299798846245,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.008432799950242043,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.0033724000677466393,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.009929399937391281,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.005514000076800585,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.007547199726104736,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.012158900033682585,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.007647499907761812,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.00958549976348877,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.016748500056564808,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.006675600074231625,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.0052362000569701195,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.007071400061249733,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.007676699664443731,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.007358499802649021,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.012029599864035845,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.004530299920588732,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.017516800202429295,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.007421000394970179,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.017732500098645687,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.004902099724858999,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.007734700106084347,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.008057100232690573,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.02061850018799305,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.20690810028463602,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.5041134003549814,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.19862700020894408,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.16064290003851056,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.19198040012270212,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.18492050003260374,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.5015711998566985,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.14174220012500882,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.1257737996056676,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.39453870011493564,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.5640334002673626,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.3502230001613498,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.1778858001343906,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.13088349997997284,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.13162040011957288,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.49773439997807145,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.5479262000881135,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.1423674002289772,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.14124999986961484,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.19238929962739348,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.5270596998743713,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.15269079990684986,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.16677320003509521,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "bakery",
+      "dates": {
+        "first_date": "2021-01-02",
+        "last_date": "2021-02-02",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.24191599991172552,
+      "exact": true,
+      "ties": 3263
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.007683900184929371,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.003248200286179781,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.0029109003953635693,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.0063459002412855625,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.0074294996447861195,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.006614200305193663,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.013008899986743927,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.005649600178003311,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.005410600453615189,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.006434899754822254,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.008241099771112204,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 25,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.010270299855619669,
+      "exact": true,
+      "ties": 3
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.012115300167351961,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.0038454001769423485,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.004832299891859293,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.012398499995470047,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.00872369995340705,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.00880949990823865,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.0069888001307845116,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.02310349978506565,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.009032899979501963,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.019034700002521276,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.007525600027292967,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 25,
+      "requested": 33,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.009830299764871597,
+      "exact": true,
+      "ties": 2
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.06824229983612895,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.07141360035166144,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.08315950026735663,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.20567060029134154,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.04777269996702671,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.041171499993652105,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.22025249991565943,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.06973650027066469,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.23803559970110655,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.05506400018930435,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.04947720002382994,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1000,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.09685790026560426,
+      "exact": true,
+      "ties": 474
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 0,
+      "seconds": 0.10609739972278476,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 0,
+      "seconds": 0.13922520028427243,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 0,
+      "seconds": 0.09005589969456196,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 0,
+      "seconds": 0.3784742997959256,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 1,
+      "seconds": 0.1591039001941681,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 1,
+      "seconds": 0.11093709990382195,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 1,
+      "seconds": 0.24539100006222725,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 1,
+      "seconds": 0.46257829992100596,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "BSN",
+      "trial": 2,
+      "seconds": 0.09561560023576021,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DBSN",
+      "trial": 2,
+      "seconds": 0.1565729002468288,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "DTS",
+      "trial": 2,
+      "seconds": 0.3843229999765754,
+      "exact": true,
+      "ties": 2072
+    },
+    {
+      "source": "square",
+      "dates": {
+        "first_date": "2024-01-01",
+        "last_date": "2024-01-09",
+        "receipts": 4096
+      },
+      "k": 1000,
+      "requested": 1251,
+      "mode": "TS",
+      "trial": 2,
+      "seconds": 0.12341449968516827,
+      "exact": true,
+      "ties": 2072
+    }
+  ]
+}

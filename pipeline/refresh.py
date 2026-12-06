@@ -27,6 +27,7 @@ class BatchResult:
     resize: dict | None = None
     transfer_seconds: float = 0.0
     certificate_seconds: float = 0.0
+    margin: int | None = None
 
 
 def tracked_top(counts, k):
