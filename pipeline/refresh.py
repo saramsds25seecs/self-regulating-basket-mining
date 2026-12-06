@@ -44,8 +44,8 @@ def process(batch_id, incoming, expired, snapshot, k, capacity, state=None, part
     tracking_seconds = 0.0
     if state is not None:
         start = perf_counter()
-        admitted = state.admitted + incoming.count()
-        counts = state.counts.advance(batch_id, incoming, expired)
+        counts, arrivals = state.counts.advance_with_arrivals(batch_id, incoming, expired)
+        admitted = state.admitted + arrivals
         published, cutoff = tracked_top(counts.totals, k)
         tracking_seconds = perf_counter() - start
         if cutoff is not None and state.outsider_bound + admitted < cutoff:
