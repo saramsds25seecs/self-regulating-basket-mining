@@ -50,7 +50,8 @@ def to_bitset(tids, n):
     return int.from_bytes(np.packbits(flags, bitorder="little").tobytes(), "little")
 
 
-def htk_miner(db, k, mode="BSN", sime=True, raise_threshold=True, deadline=None, stats=None, budget_mib=2048):
+def htk_miner(db, k, mode="BSN", sime=True, raise_threshold=True, deadline=None, stats=None,
+              budget_mib=2048, *, positive_only=False):
     """HTK-Miner (Algorithm 5). mode is TS, BSN, DTS or DBSN. Returns ({sorted itemset: support}, final minimum support)."""
     n = len(db); vr = vertical(db)
     topk, min_sup = top_k_items({i: len(t) for i, t in vr.items()}, k)
@@ -73,7 +74,7 @@ def htk_miner(db, k, mode="BSN", sime=True, raise_threshold=True, deadline=None,
                 tr = data[A] - data[B] if level == 1 else data[B] - data[A]; s = cur[A] - len(tr)
             else:
                 tr = data[A] & (data[A] ^ data[B]) if level == 1 else data[B] & (data[B] ^ data[A]); s = cur[A] - tr.bit_count()
-            if s >= ms:
+            if s >= ms and (s > 0 or not positive_only):
                 if raise_threshold: ms = qheap.insert(s)
                 key = A + (B[-1],)                                      # prefix(A) + (last(A), last(B))
                 nxt_data[key] = tr; nxt_sup[key] = s

@@ -17,10 +17,8 @@ def rank_baskets(baskets, k, capacity):
     if not baskets:
         return Ranking({}, {}, 0, 0)
     # The first excluded rank gives an exact bound, even when it ties rank L.
-    patterns, _ = htk_miner(baskets, capacity + 1, mode="TS")
-    # In the notebook implementation a short result can include zero-support combinations.
-    ranked = sorted(((pattern, count) for pattern, count in patterns.items() if count > 0),
-                    key=lambda item: (-item[1], item[0]))
+    patterns, _ = htk_miner(baskets, capacity + 1, mode="TS", positive_only=True)
+    ranked = sorted(patterns.items(), key=lambda item: (-item[1], item[0]))
     tracked = dict(ranked[:capacity])
     cutoff = ranked[k - 1][1] if len(ranked) >= k else 1
     published = {pattern: count for pattern, count in ranked if count >= cutoff}
@@ -43,5 +41,5 @@ def htk_topk(baskets, k):
     started = perf_counter()
     rows = [tuple(row.items) for row in baskets.select("items").collect()]
     transfer = perf_counter() - started
-    raw, _ = htk_miner(rows, k, mode="TS") if rows else ({}, 0)
-    return {pattern: count for pattern, count in raw.items() if count > 0}, transfer
+    ranked, _ = htk_miner(rows, k, mode="TS", positive_only=True) if rows else ({}, 0)
+    return ranked, transfer
