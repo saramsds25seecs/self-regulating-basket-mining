@@ -26,7 +26,12 @@ def matches(pattern, masks):
 
 
 class LocalWindow:
-    def __init__(self):
+    def __init__(self, certificate="receipts"):
+        if certificate not in ("receipts", "singletons"):
+            raise ValueError("Unknown outsider certificate")
+        self.certificate = certificate
+        self.singleton_counts = {}
+        self.singleton_max = 0
         self.buckets = {}
         self.last_batch = None
         self.totals = {}
@@ -55,8 +60,19 @@ class LocalWindow:
         active.update(incoming)
         a = self.admitted + admitted
         published, theta = tracked_top(totals, k)
+        cert_start = perf_counter()
+        growth = a
+        if self.certificate == "singletons" and self.last_batch is not None:
+            changed = {item: self.singleton_counts.get(item, 0) + mask.bit_count()
+                       for item, mask in plus.items()}
+            growth = max(self.singleton_max, max(changed.values(), default=0))
+        skip = theta is not None and self.outsider_bound + growth < theta
+        if skip and self.certificate == "singletons":
+            self.singleton_counts.update(changed)
+            self.singleton_max = growth
+        certificate_seconds = perf_counter() - cert_start
         tracking = perf_counter() - start
-        if theta is not None and self.outsider_bound + a < theta:
+        if skip:
             self.totals, self.published, self.admitted = totals, published, a
             outcome = BatchResult(self, "skip", tracking)
         else:
@@ -68,7 +84,10 @@ class LocalWindow:
             start = perf_counter()
             self.totals, self.published = ranking.tracked, ranking.published
             self.outsider_bound, self.capacity, self.admitted = ranking.outsider_bound, size, 0
+            self.singleton_counts.clear()
+            self.singleton_max = 0
             outcome = BatchResult(self, "refresh", tracking, mining, perf_counter()-start,
                                   ranking.fits, resize)
         self.buckets, self.last_batch = active, batch_id
+        outcome.certificate_seconds = certificate_seconds
         return outcome
