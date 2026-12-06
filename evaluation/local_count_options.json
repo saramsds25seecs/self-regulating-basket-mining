@@ -1,0 +1,110 @@
+[
+  {
+    "width": 3,
+    "patterns": 20,
+    "method": "horizontal",
+    "median_seconds": 8.9230015873909e-05
+  },
+  {
+    "width": 3,
+    "patterns": 20,
+    "method": "vertical_sets",
+    "median_seconds": 6.607999093830586e-05
+  },
+  {
+    "width": 3,
+    "patterns": 20,
+    "method": "bitsets",
+    "median_seconds": 2.981000579893589e-05
+  },
+  {
+    "width": 3,
+    "patterns": 200,
+    "method": "horizontal",
+    "median_seconds": 0.0013065200299024581
+  },
+  {
+    "width": 3,
+    "patterns": 200,
+    "method": "vertical_sets",
+    "median_seconds": 0.0005111000034958124
+  },
+  {
+    "width": 3,
+    "patterns": 200,
+    "method": "bitsets",
+    "median_seconds": 0.00017515001818537712
+  },
+  {
+    "width": 3,
+    "patterns": 2000,
+    "method": "horizontal",
+    "median_seconds": 0.012759169982746243
+  },
+  {
+    "width": 3,
+    "patterns": 2000,
+    "method": "vertical_sets",
+    "median_seconds": 0.005161920003592968
+  },
+  {
+    "width": 3,
+    "patterns": 2000,
+    "method": "bitsets",
+    "median_seconds": 0.002052350016310811
+  },
+  {
+    "width": 20,
+    "patterns": 20,
+    "method": "horizontal",
+    "median_seconds": 0.00012481003068387508
+  },
+  {
+    "width": 20,
+    "patterns": 20,
+    "method": "vertical_sets",
+    "median_seconds": 0.00026143002323806284
+  },
+  {
+    "width": 20,
+    "patterns": 20,
+    "method": "bitsets",
+    "median_seconds": 0.0001652100123465061
+  },
+  {
+    "width": 20,
+    "patterns": 200,
+    "method": "horizontal",
+    "median_seconds": 0.0011160700116306544
+  },
+  {
+    "width": 20,
+    "patterns": 200,
+    "method": "vertical_sets",
+    "median_seconds": 0.000730419997125864
+  },
+  {
+    "width": 20,
+    "patterns": 200,
+    "method": "bitsets",
+    "median_seconds": 0.00026642996817827225
+  },
+  {
+    "width": 20,
+    "patterns": 2000,
+    "method": "horizontal",
+    "median_seconds": 0.014257719973102212
+  },
+  {
+    "width": 20,
+    "patterns": 2000,
+    "method": "vertical_sets",
+    "median_seconds": 0.005569590022787452
+  },
+  {
+    "width": 20,
+    "patterns": 2000,
+    "method": "bitsets",
+    "median_seconds": 0.0017258299980312587
+  }
+]
