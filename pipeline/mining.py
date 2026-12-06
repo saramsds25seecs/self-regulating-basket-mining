@@ -12,6 +12,7 @@ class Ranking:
     tracked: dict[tuple[str, ...], int]
     outsider_bound: int
     fits: int
+    transfer_seconds: float = 0.0
 
 
 def full_search(baskets, k, capacity, partitions=None):
