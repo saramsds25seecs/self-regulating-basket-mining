@@ -25,6 +25,7 @@ class BatchResult:
     rebuild_seconds: float = 0.0
     fits: int = 0
     resize: dict | None = None
+    transfer_seconds: float = 0.0
 
 
 def tracked_top(counts, k):
@@ -36,7 +37,7 @@ def tracked_top(counts, k):
 
 
 def process(batch_id, incoming, expired, snapshot, k, capacity, state=None, partitions=None,
-            choose_capacity=None):
+            choose_capacity=None, *, engine=full_search):
     if state is not None and batch_id <= state.counts.last_batch:
         return BatchResult(state, "retry")
 
@@ -58,7 +59,7 @@ def process(batch_id, incoming, expired, snapshot, k, capacity, state=None, part
         capacity = resize["new_capacity"]
     active = snapshot().cache()
     try:
-        ranking = full_search(active, k, capacity, partitions)
+        ranking = engine(active, k, capacity, partitions)
         mining_seconds = perf_counter() - start
         start = perf_counter()
         counts = Counts.rebuild(batch_id, active, ranking.tracked)
@@ -69,4 +70,4 @@ def process(batch_id, incoming, expired, snapshot, k, capacity, state=None, part
         active.unpersist()
     updated = RefreshState(counts, ranking.outsider_bound, 0, capacity, ranking.published)
     return BatchResult(updated, "refresh", tracking_seconds, mining_seconds, rebuild_seconds,
-                       ranking.fits, resize)
+                       ranking.fits, resize, ranking.transfer_seconds)
