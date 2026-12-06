@@ -22,9 +22,11 @@ TEST_UPDATES = 6
 POLICIES = ("every_batch", "certified_fixed", "certified_adaptive")
 
 
-def prepare(spark, source, window_size, updates, tail):
+def prepare(spark, source, window_size, updates, tail, *, after_date=None):
     """Assign chronological receipt buckets without transferring baskets to Python."""
     input_frame = read_prepared(spark, source)
+    if after_date is not None:
+        input_frame = input_frame.filter(F.col("batch_date") > F.lit(after_date).cast("date"))
     keys = ("batch_date", "timestamp", "receipt")
     order = [F.desc(key) for key in keys] if tail else list(keys)
     count = window_size + updates * BATCH_SIZE

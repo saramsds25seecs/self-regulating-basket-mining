@@ -12,8 +12,8 @@ from local_htk_state import LocalWindow
 from miners.htk import htk_miner
 
 
-def deliver(spark, source, window, steps, tail):
-    frame, dates = prepare(spark, source, window, steps, tail)
+def deliver(spark, source, window, steps, tail, *, after_date=None):
+    frame, dates = prepare(spark, source, window, steps, tail, after_date=after_date)
     batches = []
     try:
         for step in range(steps+1):
