@@ -1,5 +1,6 @@
 """Time one policy in an isolated Python process on Spark-delivered batches."""
 import json
+import os
 import pickle
 import sys
 from itertools import chain
@@ -49,6 +50,9 @@ def run(folder, policy, k, capacity):
                          rebuild=rebuild, certificate=certificate, local=local, delivery=delivered,
                          seconds=local+delivered, rss_peak_bytes=peak_bytes(), ranking=digest(rankings),
                          patterns=len(rankings)))
+        if "HTK_PROGRESS" in os.environ:
+            with Path(os.environ["HTK_PROGRESS"]).open("a",encoding="utf8") as log:
+                log.write(json.dumps(rows[-1])+"\n")
         if policy != "scratch":
             assert state.apply(end, incoming, expired).decision == "retry"
             assert state.published == rankings

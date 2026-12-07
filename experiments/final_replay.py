@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from datetime import date
 import json
+import os
 from pathlib import Path
 import pickle
 import subprocess
@@ -53,7 +54,7 @@ def stage(frame, plan, folder, k, audit):
     return details
 
 
-def compare(folder, details, k, capacity, repeats, ablation):
+def compare(folder, details, k, capacity, repeats, ablation, checkpoint):
     trials = []
     reference = None
     policies = ["scratch","singletons"] + (["receipts"] if ablation else [])
@@ -63,7 +64,8 @@ def compare(folder, details, k, capacity, repeats, ablation):
             output = folder/"worker.json"
             worker_start = perf_counter()
             subprocess.run([sys.executable,"-m","experiments.final_worker",str(folder),policy,
-                            str(k),str(capacity),str(output)],check=True)
+                            str(k),str(capacity),str(output)],check=True,
+                           env={**os.environ,"HTK_PROGRESS":str(checkpoint/f"{trial}-{policy}.jsonl")})
             worker_wall = perf_counter()-worker_start
             rows = json.loads(output.read_text())
             actual = [r["ranking"] for r in rows]
@@ -81,7 +83,8 @@ def settings(args):
         return [(None,args.k,None)]
     # One changed coordinate at a time around the common center.
     matrix = [(4096,25,16),(1024,25,16),(8192,25,16),(4096,10,16),
-              (4096,100,16),(4096,1000,16),(4096,25,64),(4096,25,256)]
+              (4096,100,16),(4096,1000,16),(4096,25,64),(4096,25,256),
+              (16384,25,16),(32768,25,16),(65536,25,16),(4096,25,1024)]
     return matrix if args.case is None else [matrix[args.case]]
 
 
@@ -110,7 +113,23 @@ def evaluate(spark,args,source,window,k,batch):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             details = stage(frame,plan,folder,k,args.mode=="pilot" or args.audit)
-            trials = compare(folder,details,k,capacity,args.repeats,args.ablation)
+            checkpoint=args.output.parent/(args.output.stem+".progress")/f"{source}-{k}-{window}-{batch}"
+            checkpoint.mkdir(parents=True,exist_ok=False)
+            (checkpoint/"batches.json").write_text(json.dumps(details))
+            trials = compare(folder,details,k,capacity,args.repeats,args.ablation,checkpoint)
+            if args.sample_audit:
+                rows=next(t["rows"] for t in trials if t["policy"]=="singletons")
+                selected={0,max(range(len(rows)),key=lambda j:details[j]["expired"])}
+                for predicate in (lambda r:r["decision"]=="skip",lambda r:r["decision"]=="refresh",
+                                  lambda r:r["patterns"]>k):
+                    hit=next((j for j,r in enumerate(rows) if j and predicate(r)),None)
+                    if hit is not None:
+                        selected.add(hit)
+                for j in sorted(selected):
+                    end,low=plan[j]
+                    snap=frame.filter(F.col("bucket").between(low+1,end)).select("items")
+                    details[j]["spark_reference"]=digest(full_search(snap,k,k,partitions=2).published)
+                    assert details[j]["spark_reference"]==rows[j]["ranking"]
         # For local Spark the Java driver also hosts the executors.
         pid = int(spark._jvm.java.lang.management.ManagementFactory.getRuntimeMXBean().getName().split("@")[0])
         memory = psutil.Process(pid).memory_info()
@@ -124,7 +143,7 @@ def evaluate(spark,args,source,window,k,batch):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=["pilot","history","scale"])
+    p.add_argument("mode",choices=["pilot","history","subset","scale"])
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--source",nargs="+",choices=list(SOURCES),default=list(SOURCES))
     p.add_argument("--k",type=int,default=10)
@@ -132,7 +151,8 @@ def main():
     p.add_argument("--days",type=int,default=5,help="Pilot length including initialization; ignored for history")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--audit",action="store_true")
-    p.add_argument("--case",type=int,choices=range(8),help="Single scaling matrix row, zero-based")
+    p.add_argument("--case",type=int,choices=range(12),help="Single scaling matrix row, zero-based")
+    p.add_argument("--sample-audit",action="store_true")
     p.add_argument("--ablation",action="store_true",help="Include the original receipt certificate")
     args=p.parse_args()
     if min(args.days,args.k,args.repeats)<1 or any(args.capacity is not None and args.capacity<k for _,k,_ in settings(args)):
@@ -149,6 +169,9 @@ def main():
     try:
         for source in args.source:
             for window,k,batch in settings(args):
+                if window and window+(args.days-1)*batch>SOURCES[source][2]:
+                    report.setdefault("unsupported",[]).append([source,window,k,batch])
+                    continue
                 report["runs"].append(evaluate(spark,args,source,window,k,batch))
                 tmp=args.output.with_suffix(".tmp")
                 tmp.write_text(json.dumps(report,indent=2)+"\n",encoding="utf8",newline="\n")
