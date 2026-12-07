@@ -5,7 +5,7 @@ The primary framework uses HTK-Miner in BSN mode, a fixed buffer of ceil(1.25k) 
 
 ## Reproduce the project
 
-Use Python 3.11, Java 17 and a local Spark master. Run commands from the repository root. Linux or WSL supports local Hadoop filesystem writes without Windows native Hadoop binaries.
+The validation used Python 3.12, Java 17, Spark 3.5.3 and a local Spark master. Run commands from the repository root. Linux or WSL supports local Hadoop filesystem writes without Windows native Hadoop binaries.
 
 ```sh
 python -m venv .venv
@@ -31,3 +31,5 @@ Preprocessing verifies source receipt totals and notebook sample baskets before 
 | `papers/`, `reimplementations/` | Baseline papers, worked notebooks, saved plots and validation notes |
 
 Historical runners are available as `python -m experiments.<module>`. Use fresh output paths for reruns. Published evidence stays under its original filenames. Scratch HTK supplies the direct timing comparison. Spark FP-Growth supplies independent correctness checks.
+
+See the [final evaluation protocol](docs/final-evaluation.md) for commands, measurement boundaries, workloads and resource estimates.

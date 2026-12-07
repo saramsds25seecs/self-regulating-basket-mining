@@ -30,8 +30,8 @@ def deliver(spark, source, window, steps, tail, *, after_date=None):
     return dates, batches
 
 
-def replay(batches, window, k, policy, capacity, reference, sizing=None, *, certificate=None):
-    state = LocalWindow(certificate or "receipts")
+def replay(batches, window, k, policy, capacity, reference, sizing=None, *, certificate=None, mode="TS"):
+    state = LocalWindow(certificate or "receipts", mode=mode)
     active, records = {}, []
     for step, (end, incoming, transfer) in enumerate(batches):
         start = perf_counter()
@@ -39,7 +39,7 @@ def replay(batches, window, k, policy, capacity, reference, sizing=None, *, cert
         if policy == "every_batch":
             active.pop(expired, None)
             active.update(incoming)
-            ranking, _ = htk_miner(list(chain.from_iterable(active.values())), k, mode="TS", positive_only=True)
+            ranking, _ = htk_miner(list(chain.from_iterable(active.values())), k, mode=mode, positive_only=True)
             mining = perf_counter()-start
             reference.append(ranking)
             decision, tracking, rebuild, resize = "refresh", 0, 0, None
