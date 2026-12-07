@@ -7,10 +7,8 @@ from itertools import combinations, groupby
 import json
 import math
 from pathlib import Path
-import sys
 from time import perf_counter
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from miners.aetl import aetlm, audit, candidates
 from miners.mc_icfim import evaluate, mc_icfim, mine_closed, tidmasks
 from miners.pihaupa import independent_utility, pihaupa

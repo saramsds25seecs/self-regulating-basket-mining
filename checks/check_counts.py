@@ -2,8 +2,8 @@
 
 from pyspark.sql import SparkSession
 
-from counts import Counts
-from frames import local_rows
+from pipeline.counts import Counts
+from pipeline.frames import local_rows
 
 
 def check(spark):

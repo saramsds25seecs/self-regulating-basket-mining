@@ -8,9 +8,9 @@ from time import perf_counter
 
 from pyspark.sql import SparkSession, functions as F
 
-from frames import local_rows, read_prepared
-from mining import full_search
-from refresh import process
+from pipeline.frames import local_rows, read_prepared
+from pipeline.mining import full_search
+from pipeline.refresh import process
 
 
 SOURCES = ("online_retail", "bakery", "square")

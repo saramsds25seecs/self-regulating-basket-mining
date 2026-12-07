@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from time import perf_counter
 
-from counts import Counts
-from mining import full_search
+from pipeline.counts import Counts
+from pipeline.mining import full_search
 
 
 @dataclass

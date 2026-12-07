@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 from random import Random
 from pyspark.sql import SparkSession
-from benchmark_htk import SOURCES
-from benchmark_local_htk import deliver, replay
+from experiments.benchmark_htk import SOURCES
+from experiments.benchmark_local_htk import deliver, replay
 
 RATIOS = (100, 110, 125, 150, 200, 400)
 CERTIFICATES = ("receipts", "singletons")

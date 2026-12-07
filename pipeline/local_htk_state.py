@@ -3,8 +3,8 @@
 from itertools import chain
 from time import perf_counter
 
-from htk_search import rank_baskets
-from refresh import BatchResult, tracked_top
+from pipeline.htk_search import rank_baskets
+from pipeline.refresh import BatchResult, tracked_top
 
 
 def item_masks(baskets):

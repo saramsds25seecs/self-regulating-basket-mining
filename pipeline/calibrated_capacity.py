@@ -1,6 +1,6 @@
 """Choose a buffer at mandatory refreshes using measured local costs."""
 from collections import deque
-from adaptive import BufferCosts
+from pipeline.adaptive import BufferCosts
 
 
 class CalibratedCapacity(BufferCosts):

@@ -7,12 +7,12 @@ from time import perf_counter
 
 from pyspark.sql import SparkSession, functions as F
 
-from adaptive import BufferCosts
-from benchmark import CAPACITY, K, PARTITIONS, PERIOD, SOURCES, summarize
-from frames import read_prepared
-from mining import full_search
-from preprocess import SOURCES as PREPARED_SOURCES
-from refresh import process
+from pipeline.adaptive import BufferCosts
+from experiments.benchmark import CAPACITY, K, PARTITIONS, PERIOD, SOURCES, summarize
+from pipeline.frames import read_prepared
+from pipeline.mining import full_search
+from pipeline.preprocess import SOURCES as PREPARED_SOURCES
+from pipeline.refresh import process
 
 
 WINDOW_MONTHS = 3

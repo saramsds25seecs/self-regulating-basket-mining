@@ -4,10 +4,10 @@ from pathlib import Path
 from random import Random
 from time import perf_counter
 from pyspark.sql import SparkSession
-from adaptive import BufferCosts
-from benchmark_htk import SOURCES
-from benchmark_local_htk import deliver, replay
-from calibrated_capacity import CalibratedCapacity
+from pipeline.adaptive import BufferCosts
+from experiments.benchmark_htk import SOURCES
+from experiments.benchmark_local_htk import deliver, replay
+from pipeline.calibrated_capacity import CalibratedCapacity
 
 POLICIES = ("scratch", "fixed_receipts", "fixed_singletons", "legacy_receipts",
             "legacy_singletons", "proposed_singletons")

@@ -4,9 +4,9 @@ from collections import Counter
 from itertools import chain
 from pathlib import Path
 from pyspark.sql import SparkSession
-from benchmark_htk import SOURCES
-from benchmark_local_htk import deliver
-from local_htk_state import item_masks, matches
+from experiments.benchmark_htk import SOURCES
+from experiments.benchmark_local_htk import deliver
+from pipeline.local_htk_state import item_masks, matches
 from miners.htk import htk_miner
 
 

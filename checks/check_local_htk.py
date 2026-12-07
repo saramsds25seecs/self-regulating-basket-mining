@@ -1,7 +1,7 @@
 """Audit updates and certificates using independently enumerated itemsets."""
 from random import Random
-from check_htk_refresh import exhaustive, check_bounds
-from local_htk_state import LocalWindow
+from checks.check_htk_refresh import exhaustive, check_bounds
+from pipeline.local_htk_state import LocalWindow
 
 
 def check():

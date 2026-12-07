@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from pyspark.sql import functions as F
 
-from frames import local_rows
+from pipeline.frames import local_rows
 
 
 def count_matches(baskets, patterns):

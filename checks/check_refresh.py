@@ -2,10 +2,10 @@
 
 from pyspark.sql import SparkSession
 
-from adaptive import BufferCosts
-from frames import local_rows
-from mining import full_search
-from refresh import process
+from pipeline.adaptive import BufferCosts
+from pipeline.frames import local_rows
+from pipeline.mining import full_search
+from pipeline.refresh import process
 
 
 def check(spark, adapt=False):

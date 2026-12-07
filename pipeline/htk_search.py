@@ -1,12 +1,9 @@
 """Use the notebook's HTK-Miner as a complete window refresh."""
 
-from pathlib import Path
-import sys
 from time import perf_counter
 
-from mining import Ranking
+from pipeline.mining import Ranking
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from miners.htk import htk_miner
 
 

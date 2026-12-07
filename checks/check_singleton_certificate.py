@@ -1,8 +1,8 @@
 """Enumerate short streams and compare each decision with independent counts."""
 from collections import Counter
 from itertools import product
-from check_htk_refresh import exhaustive
-from local_htk_state import LocalWindow
+from checks.check_htk_refresh import exhaustive
+from pipeline.local_htk_state import LocalWindow
 
 
 def check(stream, k, capacity):

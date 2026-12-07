@@ -2,15 +2,12 @@
 
 from collections import Counter
 from itertools import combinations
-from pathlib import Path
-import sys
 
 from pyspark.sql import SparkSession, functions as F
 
-from frames import local_rows, read_prepared
-from mining import full_search
+from pipeline.frames import local_rows, read_prepared
+from pipeline.mining import full_search
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from miners.htk import htk_miner
 
 

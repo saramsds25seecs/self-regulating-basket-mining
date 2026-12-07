@@ -7,9 +7,9 @@ from unittest.mock import patch
 import pyspark.sql.dataframe as dataframe
 from pyspark.sql import SparkSession, functions as F
 
-from benchmark_htk import prepare
-from counts import Counts
-from htk_search import htk_search
+from experiments.benchmark_htk import prepare
+from pipeline.counts import Counts
+from pipeline.htk_search import htk_search
 
 
 def measure(sc, label, operation):
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     spark = SparkSession.builder.appName("Profile HTK support state").getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
     try:
-        from benchmark import SOURCES
+        from experiments.benchmark import SOURCES
         rows = []
         for source in SOURCES:
             frame, _ = prepare(spark, source, 4096, 1, True)

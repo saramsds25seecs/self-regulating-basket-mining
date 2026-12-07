@@ -5,3 +5,9 @@
 /evaluation/daily_bakery.json
 /evaluation/daily_square.json
 __pycache__/
+.venv/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+/runs/
+*.pyc

@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 from timeit import repeat
-from local_htk_state import item_masks, matches
+from pipeline.local_htk_state import item_masks, matches
 
 
 def bitsets(rows, patterns):

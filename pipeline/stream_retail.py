@@ -8,10 +8,10 @@ from time import perf_counter
 
 from pyspark.sql import SparkSession, functions as F
 
-from counts import Counts
-from frames import read_prepared
-from mining import full_search
-from refresh import RefreshState, process
+from pipeline.counts import Counts
+from pipeline.frames import read_prepared
+from pipeline.mining import full_search
+from pipeline.refresh import RefreshState, process
 
 
 SCHEMA = "batch_id long, items array<string>"

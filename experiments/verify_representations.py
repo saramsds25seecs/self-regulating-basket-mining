@@ -6,9 +6,9 @@ from random import Random
 from statistics import median
 from time import perf_counter
 from pyspark.sql import SparkSession
-from audit_local_htk import frequent
-from benchmark_local_htk import deliver
-from benchmark_htk import SOURCES
+from checks.audit_local_htk import frequent
+from experiments.benchmark_local_htk import deliver
+from experiments.benchmark_htk import SOURCES
 from miners.htk import htk_miner
 
 MODES = ("TS","BSN","DTS","DBSN")

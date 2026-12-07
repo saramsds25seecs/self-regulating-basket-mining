@@ -6,8 +6,8 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession
 
-from adaptive import BufferCosts
-from benchmark import (BATCH_SIZE, CAPACITY, K, PARTITIONS, PERIOD, SOURCES, UPDATES,
+from pipeline.adaptive import BufferCosts
+from experiments.benchmark import (BATCH_SIZE, CAPACITY, K, PARTITIONS, PERIOD, SOURCES, UPDATES,
                        WINDOW_BATCHES, benchmark, sequence, summarize)
 
 

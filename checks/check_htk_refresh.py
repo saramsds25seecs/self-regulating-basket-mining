@@ -6,11 +6,11 @@ from random import Random
 
 from pyspark.sql import SparkSession
 
-from adaptive import BufferCosts
-from frames import local_rows
-from htk_search import htk_search, rank_baskets
-from mining import full_search
-from refresh import process
+from pipeline.adaptive import BufferCosts
+from pipeline.frames import local_rows
+from pipeline.htk_search import htk_search, rank_baskets
+from pipeline.mining import full_search
+from pipeline.refresh import process
 
 
 def exhaustive(baskets):

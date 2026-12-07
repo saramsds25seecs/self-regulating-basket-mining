@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 from pyspark.sql import SparkSession
-from benchmark_local_htk import deliver
-from benchmark_htk import SOURCES
-from htk_search import rank_baskets
+from experiments.benchmark_local_htk import deliver
+from experiments.benchmark_htk import SOURCES
+from pipeline.htk_search import rank_baskets
 
 
 def frequent(baskets, threshold):
@@ -32,7 +32,7 @@ def frequent(baskets, threshold):
     return result
 
 
-def run(spark):
+def run(spark, output=Path("evaluation/local_htk_audit.json")):
     results = []
     for window, ks in [(1024,(10,25)), (4096,(10,25)), (8192,(100,1000))]:
         for source in SOURCES:
@@ -54,7 +54,7 @@ def run(spark):
                     assert rank.outsider_bound == (ranked[2*k][1] if len(ranked)>2*k else 0)
                     results.append(dict(source=source, window=window, k=k, step=step, theta=theta,
                                         outsider_bound=rank.outsider_bound, published=len(rank.published)))
-    Path("evaluation/local_htk_audit.json").write_text(json.dumps(results, indent=2)+"\n", newline="\n")
+    output.write_text(json.dumps(results, indent=2)+"\n", newline="\n")
 
 
 if __name__ == "__main__":

@@ -8,12 +8,12 @@ from time import perf_counter
 
 from pyspark.sql import SparkSession, Window, functions as F
 
-from adaptive import BufferCosts
-from benchmark import SOURCES
-from frames import read_prepared
-from htk_search import htk_search, htk_topk
-from mining import full_search
-from refresh import process
+from pipeline.adaptive import BufferCosts
+from experiments.benchmark import SOURCES
+from pipeline.frames import read_prepared
+from pipeline.htk_search import htk_search, htk_topk
+from pipeline.mining import full_search
+from pipeline.refresh import process
 
 
 BATCH_SIZE = 16

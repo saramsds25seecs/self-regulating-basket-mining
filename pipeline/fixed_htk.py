@@ -1,6 +1,6 @@
 """Fixed-buffer singleton-certified HTK and its matched scratch baseline."""
-from htk_search import htk_miner
-from local_htk_state import LocalWindow
+from pipeline.htk_search import htk_miner
+from pipeline.local_htk_state import LocalWindow
 
 REPRESENTATION = "BSN"
 

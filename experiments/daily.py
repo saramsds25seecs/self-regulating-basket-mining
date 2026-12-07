@@ -1,44 +1,31 @@
 """Replay trading days through Spark and HTK-Miner on the same active window."""
 
 import argparse
-from calendar import monthrange
+from pipeline.windows import digest, start_exclusive
 from datetime import date
-import hashlib
 import json
 from pathlib import Path
-import sys
 from time import perf_counter
 
 from pyspark.sql import SparkSession, functions as F
 
-from adaptive import BufferCosts
-from benchmark import CAPACITY, K, PARTITIONS, PERIOD, SOURCES, summarize
-from frames import read_prepared
-from mining import full_search
-from preprocess import SOURCES as PREPARED
-from refresh import process
+from pipeline.adaptive import BufferCosts
+from experiments.benchmark import CAPACITY, K, PARTITIONS, PERIOD, SOURCES, summarize
+from pipeline.frames import read_prepared
+from pipeline.mining import full_search
+from pipeline.preprocess import SOURCES as PREPARED
+from pipeline.refresh import process
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from miners.htk import Timeout, htk_miner
 
 
 POLICIES = ("every_batch", "periodic", "certified_fixed", "certified_adaptive", "htk")
 
 
-def start_exclusive(day):
-    """Subtract three calendar months, clamping to the last day if needed."""
-    year, month = divmod(day.year * 12 + day.month - 4, 12)
-    return date(year, month + 1, min(day.day, monthrange(year, month + 1)[1]))
-
-
 def differences(actual, expected):
     return dict(extra=len(actual.keys() - expected.keys()),
                 missing=len(expected.keys() - actual.keys()),
                 wrong_support=sum(actual[p] != expected[p] for p in actual.keys() & expected.keys()))
-
-
-def digest(items):
-    return hashlib.sha256(json.dumps(sorted(items.items())).encode()).hexdigest()
 
 
 def replay(spark, source, pilot, save, max_days=None):
