@@ -9,6 +9,8 @@ from checks import audit_local_htk, check_counts, check_htk_refresh, check_local
 
 
 def main():
+    from checks.check_final_htk import check
+    check()
     check_local_htk.check()
     runpy.run_module("checks.check_singleton_certificate", run_name="__main__")
     spark = SparkSession.builder.appName("Basket mining regression checks").getOrCreate()
