@@ -1,0 +1,23 @@
+[
+  {
+    "source": "online_retail",
+    "projected_local_seconds": 471.2929100998508,
+    "mode": "history",
+    "budget_seconds": 1800,
+    "first_mature_dates": 120
+  },
+  {
+    "source": "bakery",
+    "projected_local_seconds": 256.81184099667007,
+    "mode": "history",
+    "budget_seconds": 1800,
+    "first_mature_dates": 120
+  },
+  {
+    "source": "square",
+    "projected_local_seconds": 893.376006204127,
+    "mode": "history",
+    "budget_seconds": 1800,
+    "first_mature_dates": 120
+  }
+]
