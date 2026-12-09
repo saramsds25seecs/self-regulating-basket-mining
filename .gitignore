@@ -11,4 +11,4 @@ spark-warehouse/
 metastore_db/
 /runs/
 *.pyc
-/evaluation/final_runs/*.progress/
+/evaluation/final_runs/**/*.progress/
