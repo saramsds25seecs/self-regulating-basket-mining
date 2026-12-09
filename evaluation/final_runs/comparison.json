@@ -1,0 +1,261 @@
+[
+  {
+    "dataset": "Online Retail II",
+    "window_batches": 604,
+    "htk_same_window": {
+      "scratch": {
+        "exact": true,
+        "seconds": 87.38269940000691,
+        "searches": 604
+      },
+      "singletons": {
+        "exact": true,
+        "seconds": 69.58615879999479,
+        "searches": 200
+      }
+    },
+    "cumulative_average_utility": {
+      "snapshots": 8,
+      "exact": 8,
+      "actions": {
+        "build": 1,
+        "update": 7
+      },
+      "seconds": 2.2150482999859378,
+      "reference_seconds": 3.517097100004321
+    },
+    "cumulative_closed": {
+      "mc_icfim": {
+        "support": 0.01,
+        "snapshots": 1,
+        "last": {
+          "date": "2011-12-01",
+          "incoming": 39379,
+          "receipts": 39379,
+          "seconds": 2.7803588999959175,
+          "reference_seconds": 2.5103748999827076,
+          "found": 1324,
+          "exact": 1324,
+          "coverage": 100.0,
+          "precision": 100.0,
+          "avg_sup_error": 0.0,
+          "false_pos": 0,
+          "false_neg": 0
+        },
+        "seconds": 2.7803588999959175,
+        "reference_seconds": 2.5103748999827076,
+        "stopped_on": "2011-12-02",
+        "reason": "closed itemset of length 35 has too many subsets"
+      },
+      "mc_icfim_higher_support": {
+        "support": 0.05,
+        "snapshots": 8,
+        "last": {
+          "date": "2011-12-09",
+          "incoming": 44,
+          "receipts": 40077,
+          "seconds": 0.01725779997650534,
+          "reference_seconds": 0.10121620001154952,
+          "found": 26,
+          "exact": 27,
+          "coverage": 96.3,
+          "precision": 98.11,
+          "avg_sup_error": 0.465,
+          "false_pos": 0,
+          "false_neg": 1
+        },
+        "seconds": 0.18099169997731224,
+        "reference_seconds": 0.8102904000261333,
+        "stopped_on": null,
+        "reason": null
+      }
+    },
+    "static_frequent_itemsets": [
+      {
+        "support": 0.025,
+        "minimum_count": 1002,
+        "baskets": 40077,
+        "seconds": 25.68878080000286,
+        "reference_seconds": 58.14543040000717,
+        "aetl_passes": 2,
+        "exact_passes": 2,
+        "candidates_estimated": 2,
+        "aetl_candidates_counted": 0,
+        "exact_candidates_counted": 2,
+        "aetl_itemsets": 181,
+        "exact_itemsets": 181,
+        "false_positive": 0,
+        "false_negative": 0,
+        "invalid_bounds": 0,
+        "first_bad_bound": null
+      }
+    ]
+  },
+  {
+    "dataset": "French Bakery",
+    "window_batches": 600,
+    "htk_same_window": {
+      "scratch": {
+        "exact": true,
+        "seconds": 58.64489410000715,
+        "searches": 600
+      },
+      "singletons": {
+        "exact": true,
+        "seconds": 54.64424669999744,
+        "searches": 362
+      }
+    },
+    "cumulative_average_utility": {
+      "snapshots": 8,
+      "exact": 8,
+      "actions": {
+        "build": 1,
+        "update": 7
+      },
+      "seconds": 2.3585662999830674,
+      "reference_seconds": 5.081473499973072
+    },
+    "cumulative_closed": {
+      "mc_icfim": {
+        "support": 0.0025,
+        "snapshots": 8,
+        "last": {
+          "date": "2022-09-30",
+          "incoming": 195,
+          "receipts": 135685,
+          "seconds": 0.012197300005936995,
+          "reference_seconds": 0.15500639998936094,
+          "found": 140,
+          "exact": 140,
+          "coverage": 100.0,
+          "precision": 100.0,
+          "avg_sup_error": 0.424,
+          "false_pos": 0,
+          "false_neg": 0
+        },
+        "seconds": 0.17555109999375418,
+        "reference_seconds": 1.2096445999632124,
+        "stopped_on": null,
+        "reason": null
+      }
+    },
+    "static_frequent_itemsets": [
+      {
+        "support": 0.025,
+        "minimum_count": 3393,
+        "baskets": 135685,
+        "seconds": 0.42446740000741556,
+        "reference_seconds": 0.48567630001343787,
+        "aetl_passes": 2,
+        "exact_passes": 2,
+        "candidates_estimated": 1,
+        "aetl_candidates_counted": 0,
+        "exact_candidates_counted": 1,
+        "aetl_itemsets": 15,
+        "exact_itemsets": 15,
+        "false_positive": 0,
+        "false_negative": 0,
+        "invalid_bounds": 0,
+        "first_bad_bound": null
+      },
+      {
+        "support": 0.005,
+        "minimum_count": 679,
+        "baskets": 135685,
+        "seconds": 0.38116550000268035,
+        "reference_seconds": 0.7818513000092935,
+        "aetl_passes": 2,
+        "exact_passes": 2,
+        "candidates_estimated": 33,
+        "aetl_candidates_counted": 0,
+        "exact_candidates_counted": 29,
+        "aetl_itemsets": 107,
+        "exact_itemsets": 91,
+        "false_positive": 16,
+        "false_negative": 0,
+        "invalid_bounds": 26,
+        "first_bad_bound": [
+          [
+            "BAGUETTE",
+            "BANETTE",
+            "COUPE"
+          ],
+          2697,
+          64,
+          857
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "Square POS",
+    "window_batches": 729,
+    "htk_same_window": {
+      "scratch": {
+        "exact": true,
+        "seconds": 147.48472970000967,
+        "searches": 729
+      },
+      "singletons": {
+        "exact": true,
+        "seconds": 124.31267860001617,
+        "searches": 116
+      }
+    },
+    "cumulative_average_utility": {
+      "snapshots": 8,
+      "exact": 8,
+      "actions": {
+        "build": 1,
+        "update": 7
+      },
+      "seconds": 2.8474066000198945,
+      "reference_seconds": 6.744623100035824
+    },
+    "cumulative_closed": {
+      "mc_icfim": {
+        "support": 0.0005,
+        "snapshots": 8,
+        "last": {
+          "date": "2025-12-31",
+          "incoming": 1355,
+          "receipts": 576242,
+          "seconds": 0.09143160001258366,
+          "reference_seconds": 2.3083950000000186,
+          "found": 705,
+          "exact": 709,
+          "coverage": 99.01,
+          "precision": 99.29,
+          "avg_sup_error": 0.868,
+          "false_pos": 3,
+          "false_neg": 7
+        },
+        "seconds": 2.2071741000399925,
+        "reference_seconds": 16.157534099940676,
+        "stopped_on": null,
+        "reason": null
+      }
+    },
+    "static_frequent_itemsets": [
+      {
+        "support": 0.025,
+        "minimum_count": 14407,
+        "baskets": 576242,
+        "seconds": 1.539401700021699,
+        "reference_seconds": 1.5800581999938004,
+        "aetl_passes": 2,
+        "exact_passes": 1,
+        "candidates_estimated": 0,
+        "aetl_candidates_counted": 0,
+        "exact_candidates_counted": 0,
+        "aetl_itemsets": 28,
+        "exact_itemsets": 28,
+        "false_positive": 0,
+        "false_negative": 0,
+        "invalid_bounds": 0,
+        "first_bad_bound": null
+      }
+    ]
+  }
+]
