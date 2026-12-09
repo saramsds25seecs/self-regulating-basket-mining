@@ -22,10 +22,12 @@ def distributed_engine(frame,k,capacity,partitions):
     return ranked
 
 
-def run(spark,source):
+def run(spark,source,trial=0):
     window,k = 1024,10
     capacity=(5*k+3)//4
+    input_start=perf_counter()
     early_dates,early=deliver(spark,source,window,3,False)
+    calibration_input_seconds=perf_counter()-input_start
     late_dates,late=deliver(spark,source,window,6,True)
     assert early_dates["last_date"] < late_dates["first_date"]
     first, reference=[],[]
@@ -36,7 +38,8 @@ def run(spark,source):
     calibration={size:replay_mode(early,window,k,"calibration",size,first,certificate="singletons")
                  for size in sizes}
     policies={"scratch":replay_mode(late,window,k,"every_batch",None,reference)}
-    for cert in ("receipts","singletons"):
+    certs=("receipts","singletons")
+    for cert in (certs if trial%2==0 else reversed(certs)):
         policies[cert]=replay_mode(late,window,k,"fixed",capacity,reference,certificate=cert)
     for label,chooser in (("legacy",BufferCosts({s:calibration[s][1:] for s in (20,40)})),
                           ("expanded",CalibratedCapacity(calibration))):
@@ -59,7 +62,8 @@ def run(spark,source):
     finally:
         frame.unpersist()
     policies["spark_tracking_receipts"]=rows
-    return dict(source=source,window=window,k=k,L=capacity,early=early_dates,late=late_dates,
+    return dict(source=source,trial=trial,window=window,k=k,L=capacity,early=early_dates,late=late_dates,
+                calibration_input_seconds=calibration_input_seconds,
                 calibration=calibration,policies=policies)
 
 
@@ -67,13 +71,20 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--source",choices=SOURCES,nargs="+",default=list(SOURCES))
+    p.add_argument("--repeats",type=int,default=1)
     args=p.parse_args()
     if args.output.exists():
         p.error("Choose a new output file")
     spark=SparkSession.builder.appName("HTK ablations").getOrCreate()
     try:
-        results=[run(spark,s) for s in args.source]
+        results=[]
         args.output.parent.mkdir(parents=True,exist_ok=True)
-        args.output.write_text(json.dumps(results,indent=2)+"\n",newline="\n")
+        for s in args.source:
+            for trial in range(args.repeats):
+                results.append(run(spark,s,trial))
+                tmp=args.output.with_suffix(".tmp")
+                tmp.write_text(json.dumps(results,indent=2)+"\n",newline="\n")
+                tmp.replace(args.output)
+                print(s,trial,"verified",flush=True)
     finally:
         spark.stop()
