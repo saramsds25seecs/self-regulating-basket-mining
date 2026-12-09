@@ -13,12 +13,26 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from pyspark.sql import SparkSession, Window, functions as F
+from pyspark.ml.fpm import FPGrowth
+from pipeline.fixed_htk import scratch_htk
 from pipeline.windows import digest, start_exclusive
 from pipeline.frames import read_prepared
 from pipeline.mining import full_search
 from pipeline.preprocess import SOURCES
 
 EPOCH = date(1970, 1, 1).toordinal()
+
+
+def audit_ranking(frame, k):
+    """Enumerate independently in Spark at the scratch ranking's support cutoff."""
+    baskets = [tuple(r.items) for r in frame.collect()]
+    expected = scratch_htk(baskets, k)
+    threshold = min(expected.values()) if len(expected) >= k else 1
+    if not baskets:
+        return digest({}), threshold
+    miner = FPGrowth(itemsCol="items", minSupport=(threshold-.5)/len(baskets), numPartitions=2)
+    ranked = miner.fit(frame).freqItemsets.collect()
+    return digest({tuple(sorted(r.items)):r.freq for r in ranked}), threshold
 
 
 def daily_plan(frame, history, length):
@@ -62,12 +76,21 @@ def compare(folder, details, k, capacity, repeats, ablation, checkpoint):
         order = policies[trial%len(policies):]+policies[:trial%len(policies)]
         for policy in order:
             output = folder/"worker.json"
-            worker_start = perf_counter()
-            subprocess.run([sys.executable,"-m","experiments.final_worker",str(folder),policy,
-                            str(k),str(capacity),str(output)],check=True,
-                           env={**os.environ,"HTK_PROGRESS":str(checkpoint/f"{trial}-{policy}.jsonl")})
-            worker_wall = perf_counter()-worker_start
-            rows = json.loads(output.read_text())
+            log = checkpoint/f"{trial}-{policy}.jsonl"
+            worker_wall = None
+            if log.exists():
+                rows = [json.loads(line) for line in log.read_text().splitlines()]
+                if len(rows) != len(details):
+                    raise ValueError(f"Incomplete trial checkpoint: {log}")
+            else:
+                worker_start = perf_counter()
+                subprocess.run([sys.executable,"-m","experiments.final_worker",str(folder),policy,
+                                str(k),str(capacity),str(output)],check=True,
+                               env={**os.environ,"HTK_PROGRESS":str(log)})
+                worker_wall = perf_counter()-worker_start
+                rows = json.loads(output.read_text())
+            if [r["batch"] for r in rows] != [d["batch"] for d in details]:
+                raise ValueError(f"Checkpoint dates differ: {log}")
             actual = [r["ranking"] for r in rows]
             if reference is None:
                 reference = actual
@@ -112,10 +135,16 @@ def evaluate(spark,args,source,window,k,batch):
         capacity = args.capacity if args.capacity is not None else (5*k+3)//4
         with TemporaryDirectory() as temp:
             folder = Path(temp)
-            details = stage(frame,plan,folder,k,args.mode=="pilot" or args.audit)
             checkpoint=args.output.parent/(args.output.stem+".progress")/f"{source}-{k}-{window}-{batch}"
-            checkpoint.mkdir(parents=True,exist_ok=False)
-            (checkpoint/"batches.json").write_text(json.dumps(details))
+            checkpoint.mkdir(parents=True,exist_ok=args.resume)
+            if args.resume and (checkpoint/"batches.json").exists():
+                details=json.loads((checkpoint/"batches.json").read_text())
+                if any((d["batch"],d["lower_exclusive"]) != p for d,p in zip(details,plan,strict=True)):
+                    raise ValueError("Checkpoint window plan differs")
+                setup = None
+            else:
+                details = stage(frame,plan,folder,k,args.mode=="pilot" or args.audit)
+                (checkpoint/"batches.json").write_text(json.dumps(details))
             trials = compare(folder,details,k,capacity,args.repeats,args.ablation,checkpoint)
             if args.sample_audit:
                 rows=next(t["rows"] for t in trials if t["policy"]=="singletons")
@@ -128,7 +157,7 @@ def evaluate(spark,args,source,window,k,batch):
                 for j in sorted(selected):
                     end,low=plan[j]
                     snap=frame.filter(F.col("bucket").between(low+1,end)).select("items")
-                    details[j]["spark_reference"]=digest(full_search(snap,k,k,partitions=2).published)
+                    details[j]["spark_reference"],details[j]["spark_audit_support"]=audit_ranking(snap,k)
                     assert details[j]["spark_reference"]==rows[j]["ranking"]
         # For local Spark the Java driver also hosts the executors.
         pid = int(spark._jvm.java.lang.management.ManagementFactory.getRuntimeMXBean().getName().split("@")[0])
@@ -153,6 +182,7 @@ def main():
     p.add_argument("--audit",action="store_true")
     p.add_argument("--case",type=int,choices=range(12),help="Single scaling matrix row, zero-based")
     p.add_argument("--sample-audit",action="store_true")
+    p.add_argument("--resume",action="store_true",help="Recover a fully timed comparison awaiting independent audit")
     p.add_argument("--ablation",action="store_true",help="Include the original receipt certificate")
     args=p.parse_args()
     if min(args.days,args.k,args.repeats)<1 or any(args.capacity is not None and args.capacity<k for _,k,_ in settings(args)):
