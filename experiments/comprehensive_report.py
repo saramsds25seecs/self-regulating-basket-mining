@@ -88,7 +88,7 @@ def render():
     lines+=["","Online Retail's primary closed-mining run retains its stop date and guard reason alongside the higher-support run. Native reference runtimes, support errors, rescans, data passes, candidates counted and invalid aETL bounds are available in [the consolidated metrics](comparison.json) and [raw paper runs](papers.json). The frozen notebooks retain their original worked examples and plots.","",
             "## Figures and reproducibility","",
             "The [vector figure set](figures.pdf) covers historical time, cumulative time, search avoidance, the three scaling axes, memory, retained capacity, ablations, native paper results and failure margins. Capacity sensitivity and high-k margin diagnostics use the preserved TS pilot evidence, identified on their panels. Every final history or scaling file contains raw per-batch timing, exactness fingerprints, margins, decisions and eligibility-window metadata.", "",
-            "From the repository root, run `python -m experiments.comprehensive_tables`, `python -m experiments.comprehensive_figures` with matplotlib installed, and `python -m experiments.comprehensive_report`. See the [repository README](../../README.md) for reproduction commands and the [research report](../../report/main.tex) for selection rules and timing boundaries."]
+            "From the repository root, run `python -m experiments.comprehensive_tables`, `python -m experiments.comprehensive_figures` with matplotlib installed, and `python -m experiments.comprehensive_report`. See the [repository README](../../README.md) for reproduction commands. Raw runs record timing boundaries and the high-rank preflight selection."]
     return "\n".join(lines)+"\n"
 
 

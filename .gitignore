@@ -12,3 +12,8 @@ metastore_db/
 /runs/
 *.pyc
 /evaluation/final_runs/**/*.progress/
+
+/report/
+/academic-report/
+/*-report.pdf
+/*-report.zip
