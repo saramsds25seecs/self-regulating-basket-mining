@@ -47,7 +47,7 @@ def weighted_receipts(data_dir, label, start=None, end=None, limit=None):
     df = df.dropna(subset=["date","id","item","qty","weight"])
     df["cents"] = (df.weight * 100).round().astype(int)
     df = df[(df.qty > 0) & (df.cents > 0)].sort_values(["date","id"], kind="stable")
-    # I look up each product’s first eligible weight once, so it stays fixed across batches.
+    # Keep each product's first eligible weight fixed across batches.
     prices = df.drop_duplicates("item").set_index("item").cents.to_dict()
     # Keep whole receipts by applying the date range to their first eligible timestamp.
     first = df.drop_duplicates("id").set_index("id")["date"].dt.normalize()
